@@ -41,7 +41,7 @@ A `work` will be stored like this:
 
 This is the entry point to create:
 
-- session
+- session | DONE |
 - project (removed from `projects`)
 - work (more details in the dedicated section and in the projects section)
 
