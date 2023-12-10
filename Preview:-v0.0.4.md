@@ -37,28 +37,39 @@ A `work` will be stored like this:
 ]
 ```
 
-## New command: `create`
+## New command: `create` (2/3 DONE)
 
-This is the entry point to create:
+This is the entry point to create data:
 
 - session | DONE |
-- project (removed from `projects`)
-- work (more details in the dedicated section and in the projects section)
+- project | DONE | (Note: removed from `projects`.)
+- work | After work feature | (more details in the dedicated section and in the projects section)
 
 ### Did you forget to start your timer? 
 
 Now you can create a session with one command.
 Example: `trak create session <nome-progetto> --from 09:00 --hours 3 --minutes 20` 
 
-If you omit the project's name, a pick list will be displayed.
+If you omit the project's name, the project list will be displayed.
+
+---
+
+DONE ↓
+
+---
 
 ## `projects`
 
 ### Use only configured projects
 
-From now on you can only use configured projects. 
+From now on you can only use configured projects with the CLI commands, apart from `projects list` and `report ...`. 
+
 If during the `start` command you use a project that does not exist in the `projects`, an error will be shown.
 The intention is to avoid the creation of duplicates and confusion.
+
+### Remove create command
+
+Since the addition of `create` group of commands the `create` command in `projects` doesn't make sense anymore.
 
 ### Dedicated folders to projects
 
@@ -69,12 +80,6 @@ The folder should contain:
 - The `details.json` file that contains the info that before was in `config.json`
 - The `works.json` file that contains the active works
 - The `archived_works.json` that contains the closed/finished works 
-
----
-
-DONE ↓
-
----
 
 ## `report`
 
