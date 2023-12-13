@@ -1,8 +1,20 @@
 ## New concept: `work`
 
+### Works in `report`
+
+When using `trak report <project-id>` now there are some useful data to help you know if you are on track with the work.
+
+---
+
+DONE ↓
+
+---
+
+## New concept: `work`
+
 Sometimes saying that we are doing a project it's not enough.
 Many times a project is split into many activities and budgets.
-The tasks my have different deadlines and costs.
+The tasks may have different deadlines and costs.
 
 For example, you have sold 16 hours of work to a customer at 50€/h.
 
@@ -10,16 +22,14 @@ Another—deeper—example.
 
 You are building a complex service.
 You cover many positions in the development of the service.
-The budget of the customer is split differently in the various phases and kinds of tasks.
-So a `work` can be: `Backend January`, `Frontend fixes` or `Analysis 2`.
+The customer's budget is split differently in the various phases and kinds of tasks.
+So a `work` can be: `Backend January`, `Frontend fixes`, or `Analysis 2`.
 
 So, a `work` is how you track commissions and works inside a project.
 
 You are now able to use the command:
 
-`trak create work <optional_nome-progetto> --hours 16 --from 2023-04-20 --to 2023-05-20 --fare 50`.
-
-`--from`, `--to`, `--hours` are mandatory.
+`trak create work <optional_nome-progetto> --hours 16 --from 2023-04-20 --to 2023-05-20 --rate 50`.
 
 Note: The hours will be converted into minutes.
 
@@ -27,23 +37,42 @@ A `work` will be stored like this:
 
 ```
 [
- {
-  "project": "project_id",
-  "time": number, // in minutes  
-  "fare": number,
-  "from": date,
-  "to": date  
- }
+  {
+    "id": "test",
+    "name": "Test",
+    "time": 123,
+    "rate": 12,
+    "from_date": "2024-01-01",
+    "to_date": "2024-02-02",
+    "description": "A description.",
+    "done": false
+  }
 ]
 ```
+### "done"
 
-## New command: `create` (2/3 DONE)
+At some point, the work ends. 
 
-This is the entry point to create data:
+Trak does not automatically mark jobs as completed. 
+You will need to use the command `trak works done <work_id> --of <project_id>` to finish them.
 
-- session | DONE |
-- project | DONE | (Note: removed from `projects`.)
-- work | After work feature | (more details in the dedicated section and in the projects section)
+This will ensure that that work is no longer shown in the lists and statistics unless there is a flag to specify otherwise.
+
+### Delete a work
+
+`trak works delete <work-id> --of <project_id>`
+
+## New command: `create`
+
+This is the entry point to create entities:
+
+- session
+- project (Note: removed from `projects`.)
+- work (Note: More details in the dedicated and projects sections.)
+
+I wanted to centralize the creation of entities in a single command. 
+It seems to me to be a choice that improves the readability and discoverability of the things that can be created without having to inspect every single entity's commands.
+Let's see how it will be in the long run.
 
 ### Did you forget to start your timer? 
 
@@ -51,12 +80,6 @@ Now you can create a session with one command.
 Example: `trak create session <nome-progetto> --from 09:00 --hours 3 --minutes 20` 
 
 If you omit the project's name, the project list will be displayed.
-
----
-
-DONE ↓
-
----
 
 ## `projects`
 
