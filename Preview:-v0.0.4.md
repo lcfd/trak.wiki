@@ -2,7 +2,12 @@
 
 ### Works in `report`
 
-When using `trak report <project-id>` now there are some useful data to help you know if you are on track with the work.
+When you use `trak report <project-id>`, there are some useful data to help you know if you are on track with the work.
+
+- How many days until the deadline?
+- How many workable hours until the deadline? (8 hours per day)
+- How many hours of work you have already used?
+- How much should you charge in a possible mid-term invoice?
 
 ---
 
