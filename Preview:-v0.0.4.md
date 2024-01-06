@@ -46,6 +46,7 @@ A `work` will be stored like this:
   }
 ]
 ```
+
 ### "done"
 
 At some point, the work ends. 
@@ -54,6 +55,15 @@ Trak does not automatically mark jobs as completed.
 You will need to use the command `trak works done <work_id> --of <project_id>` to finish them.
 
 This will ensure that that work is no longer shown in the lists and statistics unless there is a flag to specify otherwise.
+
+### "payed"
+
+A work can be considered done but many times this doesn't correlate with the payments.
+As a freelance is good to know which works are still to be payed.
+
+Once you are payed you can use the command:
+
+`trak works payed <work_id> --of <project_id>`
 
 ### Delete a work
 
