@@ -1,13 +1,4 @@
-## New concept: `work`
-
-### Works in `report`
-
-When you use `trak report <project-id>`, there are some useful data to help you know if you are on track with the work.
-
-- How many days until the deadline?
-- How many workable hours until the deadline? (8 hours per day)
-- How many hours of work you have already used?
-- How much should you charge in a possible mid-term invoice?
+...
 
 ---
 
@@ -50,7 +41,8 @@ A `work` will be stored like this:
     "from_date": "2024-01-01",
     "to_date": "2024-02-02",
     "description": "A description.",
-    "done": false
+    "done": false,
+    "payed": false
   }
 ]
 ```
@@ -66,6 +58,16 @@ This will ensure that that work is no longer shown in the lists and statistics u
 ### Delete a work
 
 `trak works delete <work-id> --of <project_id>`
+
+### Works in `report` command
+
+When you use `trak report project <project-id> --works`, it shows useful insights about the progression of your work.
+It will help you know if you are on track with the work.
+
+- How many days until the deadline?
+- How many workable hours until the deadline? (8 hours per day)
+- How many hours of work you have already used?
+- How much should you charge in a possible mid-term invoice?
 
 ## New command: `create`
 
