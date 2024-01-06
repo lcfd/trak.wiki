@@ -1,11 +1,3 @@
-...
-
----
-
-DONE ↓
-
----
-
 ## New concept: `work`
 
 Sometimes saying that we are doing a project it's not enough.
