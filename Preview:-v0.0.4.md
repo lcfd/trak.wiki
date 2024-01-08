@@ -34,7 +34,7 @@ A `work` will be stored like this:
     "to_date": "2024-02-02",
     "description": "A description.",
     "done": false,
-    "payed": false
+    "paid": false
   }
 ]
 ```
@@ -44,18 +44,18 @@ A `work` will be stored like this:
 At some point, the work ends. 
 
 Trak does not automatically mark jobs as completed. 
-You will need to use the command `trak works done <work_id> --of <project_id>` to finish them.
+You must use the command `trak works done <work_id> --of <project_id>` to finish them.
 
 This will ensure that that work is no longer shown in the lists and statistics unless there is a flag to specify otherwise.
 
-### "payed"
+### "paid"
 
 A work can be considered done but many times this doesn't correlate with the payments.
-As a freelance is good to know which works are still to be payed.
+As a freelance is good to know which works are still to be paid.
 
-Once you are payed you can use the command:
+Once you are paid you can use the command:
 
-`trak works payed <work_id> --of <project_id>`
+`trak works paid <work_id> --of <project_id>`
 
 ### Delete a work
 
@@ -80,7 +80,8 @@ This is the entry point to create entities:
 - work (Note: More details in the dedicated and projects sections.)
 
 I wanted to centralize the creation of entities in a single command. 
-It seems to me to be a choice that improves the readability and discoverability of the things that can be created without having to inspect every single entity's commands.
+It is a choice that improves the readability and discoverability of the entities that can be created without having to inspect every single entity's commands.
+
 Let's see how it will be in the long run.
 
 ### Did you forget to start your timer? 
@@ -115,21 +116,47 @@ The folder should contain:
 
 ## `report`
 
-### Usability
+Report is a generic command that can cover all entities.
+By generic I mean that it's not only about sessions or projects.
+Since I don't know the feature I prefer to split its usage into areas, the <what>s.
 
-Removed the need for `single` command, now you can use `trak report <name-of-project>`. 
-`trak report` will show all the projects, you can omit `all`.
+At the moment `project` is the only viable since it is the one that groups the most useful information.
+I'll add new areas as needs arise.
+One of the first ideas that came to me is `print`, which creates PDFs for clients.
 
-The `<name-of-project>` `all` is now reserved, and is an alias for `trak report`
+Let's see how it will be:
+
+### New design
+
+The new design behind this command is:
+
+`trak report <what> <who>`
+
+`what` can be `project`, that is a main area in trak.
+`who`, in the case of project, is the project id.
+
+I removed the need for `single` command, now you can use `trak report project <project-id>`. 
+`trak report projects` (just alias of `trak report project` but syntactically it makes more sense) will show all the projects, you can omit `all`.
+
+The `<project-id>` `all` is now reserved. `trak report project all` shows reports for all projects.
 
 ### Readability
 
-Add Total time as the last row to the main table if listing all projects
-Use only tables, instead of boxes, to reduce the clutter
+Add Total time as the last row to the main table if listing all projects.
+Use only tables, instead of boxes—Panels—, to reduce the clutter.
 
-### details
+### `details` flag
 
-Add the `-d` `--details` flag to show all the done sessions.
+Added the `-d` `--details` flag to show all the done sessions.
 The project's details table won't be shown if there aren't session records
 
-Fix: if missing `end` property, now it shows `🏃 Ongoing` and doesn't trigger errors
+Fix: if missing `end` property, now it shows `🏃 Ongoing` and doesn't trigger errors.
+
+### `works` flag
+
+Added the `--works` flag to show useful insights about a certain work of a project.
+
+(This was the main goal of this release, I'm so proud.)
+
+- `trak report project <project-id> --works` Shows all not "done" works for a specific project.
+- `trak report project --works` Shows all not "done" works for all projects.
