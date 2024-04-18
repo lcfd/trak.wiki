@@ -15,6 +15,7 @@ All the features/fixes/improvements will be explained in the release article.
 - https://github.com/lcfd/trak/issues/49
 - https://github.com/lcfd/trak/issues/55
 - https://github.com/lcfd/trak/issues/62
+- https://github.com/lcfd/trak/issues/14
 
 ## Enhancements
 
